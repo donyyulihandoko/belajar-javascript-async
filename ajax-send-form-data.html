@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax Send Form Data</title>
+</head>
+<body>
+    <form>
+        <label for="username">Username: 
+            <input type="text" name="username" id="username" >
+        </label>
+        <br><br>
+        <label for="password">Password:
+            <input type="password" name="password" id="password" >
+        </label>
+        <br><br>
+        <input type="button" name="login" id="login" value="Login">
+    </form>
+
+    <h1 id="response"></h1>
+
+    <script>
+
+        function doLogin(){
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "https://api.webhookinbox.com/i/aESWPiYC/in/");
+
+            // menampilkan response text
+            xhr.addEventListener("load", function(){
+                document.getElementById("response").innerText = this.responseText;
+            })
+
+            // set header request
+            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded")
+
+            // instanse class 
+            const form = new URLSearchParams();
+            form.append("username", document.getElementById("username").value);
+            form.append("password", document.getElementById("password").value);
+
+            // send data ajax
+            xhr.send(form.toString());
+        }
+
+        document.getElementById("login").addEventListener("click", doLogin);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise</title>
+</head>
+<body>
+    <script>
+        const promise = new Promise(function(resolve, reject){
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "api/product.json");
+            xhr.onload = function(){
+                if(this.status === 200){
+                    resolve(this.responseText);
+                }else{
+                    reject(`Error with response : ${this.responseText}`);
+                }
+            }
+            xhr.send();
+        })
+
+        console.info(promise);
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow</title>
+</head>
+<body>
+
+    <button id="click">Click Me</button>
+
+    <script>
+
+       function slow(total){
+            for(let i = 0; i < total; i++ ){
+                console.info(i);
+        }
+       }
+
+       document.getElementById("click").addEventListener("click", function(){
+            console.info("start");
+            slow(100000);
+            console.info("end");
+       })
+
+
+    </script>
+    
+</body>
+</html>
